@@ -1,0 +1,11 @@
+{
+  "app": "example-store",
+  "flows": [
+    { "name": "checkout with saved card", "runs": 42, "failures": 7, "last_failure": "2026-12-11", "risk": "high" },
+    { "name": "invite a teammate",        "runs": 42, "failures": 1, "last_failure": "2026-10-02", "risk": "low" }
+  ],
+  "recurring_bugs": [
+    { "signature": "cart total ignores coupon after login", "seen": 3, "flows": ["checkout with saved card"] }
+  ],
+  "roles": ["customer", "store-admin"]
+}
