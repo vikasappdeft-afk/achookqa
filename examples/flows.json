@@ -1,0 +1,20 @@
+{
+  "app": "example-store",
+  "login": { "path": "/login", "email": "#email", "password": "#password", "submit": "button[type=submit]" },
+  "flows": [
+    { "name": "checkout with saved card", "role": "customer", "steps": [
+      { "goto": "/cart" },
+      { "fill": "#coupon", "value": "SAVE10" },
+      { "click": "text=Apply" },
+      { "click": "text=Pay with saved card" },
+      { "expect_text": "Order confirmed" }
+    ]},
+    { "name": "invite a teammate", "role": "store-admin", "steps": [
+      { "goto": "/settings/team" },
+      { "click": "text=Invite" },
+      { "fill": "#invite-email", "value": "new.person@example.com" },
+      { "click": "text=Send invite" },
+      { "expect_text": "Invitation sent" }
+    ]}
+  ]
+}
