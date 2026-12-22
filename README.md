@@ -62,6 +62,22 @@ Selected modules and examples. Click to expand.
 
 </details>
 
+## Run it
+
+Python 3.10+. The browser run needs Playwright (`pip install -e ".[browser]" && playwright install chromium`).
+
+```bash
+export QA_CUSTOMER_EMAIL=... QA_CUSTOMER_PASSWORD=...      # one pair per role in flows.json
+achookqa --base-url https://staging.example.com --flows examples/flows.json --memory memory.json
+python3 -m unittest discover -s tests -v                   # no browser needed
+```
+
+| Path | What it is |
+|---|---|
+| [`achookqa/memory.py`](achookqa/memory.py) | Risk scoring, run planning and bug signatures |
+| [`achookqa/explore.py`](achookqa/explore.py) | Signs in per role, runs flows riskiest first, keeps screenshots and writes the report |
+| [`examples/flows.json`](examples/flows.json) | How flows and the login form are described |
+
 ---
 
 <div align="center">
