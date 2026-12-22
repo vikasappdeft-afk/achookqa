@@ -1,0 +1,12 @@
+[project]
+name = "achookqa"
+version = "0.3.0"
+description = "A QA agent that remembers where your app breaks and explores there first"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+browser = ["playwright>=1.45"]
+
+[project.scripts]
+achookqa = "achookqa.explore:main"
